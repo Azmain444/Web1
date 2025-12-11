@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Azmain — 3D Neon Site (Everything Bee)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app">
+    <!-- SPLASH / LOADER -->
+    <section id="splash" class="view active">
+      <div class="loader-wrap">
+        <div class="top-row">
+          <div class="logo-neon">AZMAIN</div>
+          <div class="bee-mode">
+            <label>Bee modes:</label>
+            <select id="beeModeSelect" title="Choose bee mode">
+              <option value="all" selected>Everything (cycle)</option>
+              <option value="css">CSS 3D Bee</option>
+              <option value="hybrid">Hybrid Neon Bee</option>
+              <option value="three">3D Bee (WebGL)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="progress-frame">
+          <div class="progress-bar" id="progressBar"></div>
+          <div class="progress-text" id="progressText">0%</div>
+        </div>
+
+        <div class="hacker-lines">
+          <pre id="hackerText">initializing... • decrypting assets • booting neon-core</pre>
+        </div>
+
+        <div class="bee-stage">
+          <!-- CSS Bee (A) -->
+          <div id="cssBee" class="bee-actor css-bee" aria-hidden="true">
+            <div class="css-bee-body">
+              <div class="stripe s1"></div>
+              <div class="stripe s2"></div>
+              <div class="eye"></div>
+              <div class="stinger"></div>
+            </div>
+            <div class="wing left"></div>
+            <div class="wing right"></div>
+          </div>
+
+          <!-- Hybrid Bee (C) - neon geometry -->
+          <svg id="hybridBee" class="bee-actor hybrid-bee" viewBox="0 0 200 200" width="160" height="160" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1">
+                <stop offset="0" stop-color="#00fff0"/>
+                <stop offset="1" stop-color="#ff00d0"/>
+              </linearGradient>
+            </defs>
+            <g transform="translate(100,100)">
+              <circle class="h-body" r="24" fill="none" stroke="url(#g1)" stroke-width="3"/>
+              <circle class="h-core" r="12" fill="#ffd54a" />
+              <g class="h-wings">
+                <ellipse rx="26" ry="14" class="h-wing" transform="translate(-28,-16) rotate(-20)"/>
+                <ellipse rx="26" ry="14" class="h-wing" transform="translate(28,-16) rotate(20)"/>
+              </g>
+            </g>
+          </svg>
+
+          <!-- Three.js Bee (B) -->
+          <div id="threeBeeWrap" class="bee-actor three-bee">
+            <canvas id="threeCanvas"></canvas>
+          </div>
+
+          <div id="beeBubble" class="bee-bubble hidden">
+            <span>Buddy — <button id="ctaBtn" class="neon-btn">Click Here</button></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TYPING / PROFILE VIEW -->
+    <section id="typingView" class="view">
+      <div class="typing-wrap">
+        <div class="terminal">
+          <div class="terminal-header">
+            <div class="dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <div class="title">azmain@site ~</div>
+          </div>
+
+          <div class="terminal-body" id="terminalBody">
+            <div class="typed-line" id="typedLine"></div>
+            <div class="caret" id="caret">_</div>
+          </div>
+        </div>
+
+        <!-- visual keyboard -->
+        <div class="keyboard" id="keyboard"></div>
+
+        <div class="timer" id="timerWrap">
+          <div class="timer-label">Auto-close in</div>
+          <div class="timer-value" id="timerValue">10</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Three.js from CDN (r152) -->
+  <script src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
